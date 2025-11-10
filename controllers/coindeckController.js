@@ -1,4 +1,4 @@
-import { getAllCoins, getSelectedCoins } from "../services/coindeskServices.js";
+import { getAllCoins, getSelectedCoins, getTopVolumeCoins } from "../services/coindeskServices.js";
 
 
 let cache = null;
@@ -37,5 +37,18 @@ export const fetchSelectedCoins = async (req, res) => {
   } catch (err) {
     console.error("Error fetching selected coins:", err.message);
     res.status(500).json({ error: "Failed to fetch selected coins" });
+  }
+};
+
+export const fetchTopVolumeCoins = async (req, res) => {
+  try {
+    const limit = parseInt(req.query.limit) || 20;
+    const currency = req.query.currency || 'USD';
+    
+    const data = await getTopVolumeCoins(limit, currency);
+    res.json(data);
+  } catch (err) {
+    console.error("Error fetching top volume coins:", err.message);
+    res.status(500).json({ error: "Failed to fetch top volume coins" });
   }
 };
